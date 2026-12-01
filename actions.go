@@ -174,6 +174,12 @@ func runPlayer(ctx context.Context, home string, logger *zap.Logger, url string)
 	if os.Getenv("ROSEMARY_SCREEN_REFRESH_RATE") == "" {
 		env = append(env, "ROSEMARY_SCREEN_REFRESH_RATE="+strconv.Itoa(targetFPS))
 	}
+	// macOS treats a left click with Control held as a right click, so the Player turns ctrl+click into
+	// a camera drag. rosemary can strip Control from left-button events; the key itself still reaches
+	// the game, so ctrl+click binds like box select work. A value the user set wins.
+	if _, set := os.LookupEnv("ROSEMARY_PLAIN_CTRL_CLICK"); !set {
+		env = append(env, "ROSEMARY_PLAIN_CTRL_CLICK=1")
+	}
 	// Auto-repeat is text behavior, not a new physical press. Some Player input
 	// paths turn repeated key-downs into new holds and reset proximity prompts.
 	if os.Getenv("EVERGREEN_KEY_REPEAT") != "1" {

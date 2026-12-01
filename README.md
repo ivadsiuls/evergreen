@@ -59,6 +59,12 @@ Roblox and rosemary both stop at 60 FPS by default. Evergreen raises that to
 rosemary with `ROSEMARY_SCREEN_REFRESH_RATE=240`. Set that variable yourself to
 pick a different rate.
 
+macOS turns a left click with Control held into a right click, which makes the
+Player rotate the camera on ctrl+click. Evergreen launches rosemary with
+`ROSEMARY_PLAIN_CTRL_CLICK=1`, which removes Control from left-button events.
+The Control key still reaches the game, so ctrl+click binds such as box select
+work. Set `ROSEMARY_PLAIN_CTRL_CLICK=0` to get macOS-style ctrl+click back.
+
 Held keys send one physical press and one release to the Player. Evergreen
 filters SDL's repeated key-down events so they cannot reset hold-to-activate
 prompts. Separate text-input events are kept, but text fields that rely on
