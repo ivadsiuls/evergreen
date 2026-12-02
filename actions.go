@@ -201,6 +201,12 @@ func runPlayer(ctx context.Context, home string, logger *zap.Logger, url string)
 	if url != "" {
 		args = append(args, playerLaunchURL(url, installedChannel(home)))
 	}
+	// Discord can't see the Player through rosemary, so tell it ourselves for as long as rosemary runs
+	if os.Getenv("EVERGREEN_DISCORD") != "0" {
+		presence, stop := context.WithCancel(ctx)
+		defer stop()
+		go util.ShowDiscordPresence(presence, logger)
+	}
 	return util.RunRosemary(ctx, logger, env, args...)
 }
 

@@ -72,6 +72,14 @@ repeated key-downs may no longer repeat characters when a key is held. Set
 `EVERGREEN_KEY_REPEAT=1` to restore the original behavior. This filter applies
 only to rosemary processes launched by Evergreen.
 
+Discord can't detect the Player while rosemary runs it, so Evergreen reports it
+over Discord's local RPC socket. It uses Discord's own Roblox application, so
+your status reads "Playing Roblox" with a timer counting from launch. The status
+clears when the Player closes. Discord, Vesktop and arRPC are supported, along
+with their Flatpak and Snap installs. If Discord starts after the Player,
+Evergreen connects within 15 seconds. Set `EVERGREEN_DISCORD=0` to turn this
+off.
+
 ## License
 
 GPL v3, same as Everblue. See [LICENSE](LICENSE).
