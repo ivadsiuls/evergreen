@@ -2,3 +2,5 @@
 
 /native/*.so
 /native/test-bin/
+/build/
+/dist/

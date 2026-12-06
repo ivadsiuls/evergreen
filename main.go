@@ -20,6 +20,9 @@ func main() {
 	if err != nil {
 		logger.Fatal("home directory err", zap.Error(err))
 	}
+	// The install script puts rosemary in ~/.local/bin, which desktop sessions (SteamOS among them)
+	// often leave off the PATH that browsers and app menus launch Evergreen with
+	os.Setenv("PATH", os.Getenv("PATH")+string(os.PathListSeparator)+home+"/.local/bin")
 	root := &cli.Command{
 		Name:      "evergreen",
 		Usage:     "Launch the Roblox Player",

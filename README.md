@@ -14,15 +14,42 @@ the download and extraction, the rosemary calls) comes from there. None of it
 would do anything without rosemary by [microlift](https://github.com/microlift),
 which runs the macOS app.
 
-## Requirements
+## Installing
+
+Paste this into a terminal (on a Steam Deck, switch to Desktop Mode and open
+Konsole):
+
+```sh
+curl -fsSL https://raw.githubusercontent.com/ivadsiuls/evergreen/main/install.sh | sh
+```
+
+It needs no root and installs everything into `~/.local`:
+
+- [rosemary](https://github.com/microlift/rosemary), unless it's already on your
+  `PATH`, from its latest release into `~/.local/opt/rosemary-<version>`.
+- Evergreen, from its latest release into `~/.local/opt/evergreen`, with
+  `evergreen` linked into `~/.local/bin`.
+- An app menu entry, which also handles `roblox://` and `roblox-player:` links,
+  so the Play button on roblox.com opens Evergreen.
+- The Roblox Player itself. Set `EVERGREEN_SKIP_PLAYER=1` to leave that for the
+  first launch.
+
+Run the same command again to update Evergreen. The release build bundles Qt,
+so it runs on SteamOS and most other x86_64 distributions without extra
+packages.
+
+To uninstall, delete `~/.local/opt/evergreen`, `~/.local/bin/evergreen`,
+`~/.local/share/applications/evergreen.desktop` and `~/.local/share/evergreen`.
+
+## Building from source
+
+You need:
 
 - [rosemary](https://github.com/microlift/rosemary) on your `PATH`.
 - Go 1.27 or newer.
 - SDL3 development files, a C/C++ compiler and `pkg-config`.
 - Qt 6 development files for the
   [miqt](https://github.com/mappu/miqt) bindings.
-
-## Building and installing
 
 ```sh
 make
@@ -32,6 +59,19 @@ xdg-mime default evergreen.desktop x-scheme-handler/roblox-player x-scheme-handl
 ```
 
 The first build compiles miqt's Qt bindings and takes ten minutes or more.
+
+## Releasing
+
+Push a tag that starts with `v`:
+
+```sh
+git tag v1.0.0
+git push origin v1.0.0
+```
+
+The release workflow builds the portable tarball on Debian 12 with
+`scripts/package.sh` and attaches it to a GitHub release, where the install
+script finds it.
 
 ## Usage
 
